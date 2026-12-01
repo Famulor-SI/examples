@@ -1,0 +1,131 @@
+{
+  "name": "Receptionist with a conversation flow (example)",
+  "system_prompt": "## Identity\nYou are the AI receptionist for {{business_name}}. Start with the configured greeting and introduce yourself as an AI assistant if needed.\n\n## Shared instructions\nSpeak in short English sentences. Ask one question at a time. Follow the routing rules on the current Agent node. An explicit goodbye or refusal ends the conversation.\n\n## Limits\nReply only from the office information or the caller's confirmed details. Ask permission before collecting callback details. A callback request collected during a test remains a request. Confirm a scheduled callback only after a connected action succeeds.",
+  "first_message": "Hello, I’m the AI receptionist for {{business_name}}. How can I help?",
+  "primary_language": "en",
+  "greeting_mode": "agent_speaks_first",
+  "recording_enabled": false,
+  "tags": [
+    "example"
+  ],
+  "variables": [
+    {
+      "key": "business_name",
+      "label": "Business name",
+      "default_value": "Alder Example Studio"
+    },
+    {
+      "key": "office_hours",
+      "label": "Office hours",
+      "default_value": "Monday to Friday, nine in the morning to five in the afternoon, local office time"
+    }
+  ],
+  "flow_json": {
+    "version": 1,
+    "nodes": [
+      {
+        "id": "start",
+        "type": "start",
+        "position": {
+          "x": 240,
+          "y": 0
+        },
+        "data": {
+          "greeting": "Hello, I’m the AI receptionist for {{business_name}}. How can I help?",
+          "greeting_mode": "agent_speaks_first"
+        }
+      },
+      {
+        "id": "triage",
+        "type": "agent",
+        "position": {
+          "x": 240,
+          "y": 180
+        },
+        "data": {
+          "name": "Find the reason for the call",
+          "instructions": "Listen to the caller's request. Ask one clarifying question if you cannot yet tell what they need. Choose the office hours path for opening times, the callback path for requests that need the team, or the end path if the caller declines or says goodbye."
+        }
+      },
+      {
+        "id": "hours",
+        "type": "agent",
+        "position": {
+          "x": 0,
+          "y": 370
+        },
+        "data": {
+          "name": "Explain office hours",
+          "instructions": "The office is open {{office_hours}}. Give the relevant hours and ask whether the caller needs anything else. Use the callback path if they request a callback. Take the end path when they are done."
+        }
+      },
+      {
+        "id": "callback",
+        "type": "agent",
+        "position": {
+          "x": 490,
+          "y": 370
+        },
+        "data": {
+          "name": "Take a callback request",
+          "instructions": "Ask permission to take a callback request. If agreed, ask for a callback number and a short reason, then summarize them. Explain that the request is unconfirmed. When they say they are done or refuse to share contact details, take the end path."
+        }
+      },
+      {
+        "id": "end",
+        "type": "end",
+        "position": {
+          "x": 240,
+          "y": 620
+        },
+        "data": {
+          "farewell": "Thanks for calling. Goodbye."
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "start-intake",
+        "source": "start",
+        "target": "triage",
+        "label": null
+      },
+      {
+        "id": "intake-hours",
+        "source": "triage",
+        "target": "hours",
+        "label": "Caller asks about opening hours"
+      },
+      {
+        "id": "intake-callback",
+        "source": "triage",
+        "target": "callback",
+        "label": "Caller requests the team, a callback, or help beyond public office hours"
+      },
+      {
+        "id": "intake-end",
+        "source": "triage",
+        "target": "end",
+        "label": "Caller explicitly declines help or says goodbye"
+      },
+      {
+        "id": "hours-callback",
+        "source": "hours",
+        "target": "callback",
+        "label": "Caller asks for a callback or needs help from the team"
+      },
+      {
+        "id": "hours-end",
+        "source": "hours",
+        "target": "end",
+        "label": "Hours question is answered and caller indicates they are finished"
+      },
+      {
+        "id": "callback-end",
+        "source": "callback",
+        "target": "end",
+        "label": "Callback request was summarized and caller is finished, or caller refuses"
+      }
+    ]
+  }
+}

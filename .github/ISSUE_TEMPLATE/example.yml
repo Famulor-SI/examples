@@ -1,0 +1,18 @@
+name: Assistant examples
+description: Suggest a template or report a problem with an example.
+title: "[Example] "
+body:
+  - type: input
+    id: example
+    attributes:
+      label: Example or use case
+      placeholder: Clinic appointment desk
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What would you like to change?
+      description: For a problem, include the command or test scenario and the expected and actual behavior. Use fictional inputs and omit credentials and private data.
+    validations:
+      required: true
