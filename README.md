@@ -6,6 +6,10 @@ Import an AI assistant into your Famulor workspace, then adapt its prompt, greet
 
 [Deutsch](README.de.md) · [Famulor dashboard](https://app.famulor.io) · [Documentation](https://docs.famulor.io) · [Famulor Skill](https://github.com/Famulor-SI/Famulor-Skill)
 
+## Browse before you import
+
+Start with the [voice receptionist](assistants/voice-receptionist/) or [browse all examples](#browse-the-examples) to read the prompts and test scenarios without signing in. Import only when ready: it creates a real assistant in the selected workspace, but does not connect a channel or start a call.
+
 ## Authenticate your workspace
 
 You need a Famulor workspace with **API Access** and a workspace API key with `assistants:write`. Create a key under **Settings → API & MCP**. For the CLI, install Node.js 22 or newer and log in once.
